@@ -1,4 +1,5 @@
 import glob
+import shutil
 import time
 import os
 import io
@@ -7,7 +8,7 @@ import csv
 from sys import stdout
 from time import sleep
 from for_server import connect_to_table_confirmed_terminal_list_and_check, connect_to_table_terminal_log_and_write, \
-    connect_to_table_terminal_log_and_check, insert_message
+    connect_to_table_terminal_log_and_check, insert_message, archiving_file
 from parameters_math import number_conversion
 from description import search_parameters
 from request_wialon import login_logout
@@ -25,16 +26,15 @@ def start_convert():
     """
     # Настраиваемые параметры:
     # Отправка на виалон
-    request = True
+    request = False
     # Удаление файла wln (не используется)
     delete = False
     # Удаление файла csv
     delete_source = True
     # Таймер задержки
     sleeping = 15
-    # TODO сделать красивое
 
-    filename_list = glob.glob('D:\Files to convert\RTTOW*.csv')
+    filename_list = glob.glob('D:\Port files\Files to convert\RTTOW*.bz2')
     start_time = time.time()
     count_files = 0
     print(f'Обнаружено файлов: {len(filename_list)}')
@@ -42,59 +42,52 @@ def start_convert():
         print(f'Задержка {sleeping} сек...')
         sleep(sleeping)
     for filename in filename_list:
+        split_port_name = filename.split("-")
+        try:
+            os.makedirs(f'D:/Back up/{split_port_name[1]}/{split_port_name[2]}')
+        except FileExistsError:
+            pass
+        path = f'D:/Back up/{split_port_name[1]}/{split_port_name[2]}'
+        local_path = filename.split("\\")[3]
+        shutil.copyfile(filename, f'{path}/{local_path}')
+        archiving_file('decompress', f"{str(filename[:-3])+'csv'}", filename)
+        os.remove(filename)
         count_files += 1
         print(f'\n{count_files}. Обработка файла {filename}...')
-        read_file(filename, delete_source)
+        read_file(filename[:-3]+'csv', delete_source)
     send_data(request)
     stop_time = time.time()
     print(f'\nВсе данные считаны и сконвертированы!'
           f'\nВремя выполнения программы: {int(stop_time) - int(start_time)} сек')
 
-
-# Отправка данных на виалон
 def send_data(request):
     status_wialon = False
-
     filename_list = glob.glob('D:\Sources\*.wln')
     for file in filename_list:
         print(f'Проверяю файл {file} для отправки')
         terminal = file[11:-4]
-
         status_base = connect_to_table_confirmed_terminal_list_and_check(terminal)
-
         if status_base:
             stdout.write('\rПопытка отправки данных по терминалу %s...' % terminal)
             stdout.flush()
             status_wialon = login_logout(terminal)
-
         if request and status_base and status_wialon:
             delete_file(terminal)
             insert_message(terminal, status_base, status_wialon)
-
         else:
             ctime = datetime.datetime.now().strftime("%d.%m.%Y %H:%M:%S")
-
             if not connect_to_table_terminal_log_and_check(terminal):
-
                 connect_to_table_terminal_log_and_write(terminal, status_base, status_wialon, ctime)
                 print(f'Терминал: {terminal} добавлен в БД - Логи ошибок!\n')
-
             else:
                 insert_message(terminal, status_base, status_wialon)
                 print(f'Терминал: {terminal} уже есть в БД - Обновляем данные в БД!\n')
-        files_to_convert = glob.glob('D:\Files to convert\RTTOW*.csv')
-        # Если пришли новые данные, прекращаем отправку остальных файлов, начинаем разбор новых
-        if len(files_to_convert) > 0:
-            print(f'Обнаружено {files_to_convert} новых файлов, приступаю к их обработке, заканчиваю отправку данных!!')
-            break
 
 
-# Удаление файлов .wln
 def delete_file(terminal):
     os.remove(f'D:\Sources\{terminal}.wln')
 
 
-# Чтение файлов .csv
 def read_file(name, delete_s):
     with open(name, 'r', newline='') as data_file:
         data_reader = csv.reader(data_file, delimiter=';', quotechar='|')
