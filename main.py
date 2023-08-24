@@ -60,6 +60,7 @@ def start_convert():
     print(f'\nВсе данные считаны и сконвертированы!'
           f'\nВремя выполнения программы: {int(stop_time) - int(start_time)} сек')
 
+
 def send_data(request):
     status_wialon = False
     filename_list = glob.glob('D:\Sources\*.wln')

@@ -74,6 +74,8 @@ def search_SPN(pgn, pgn_line, new_line):
             value = parameter_math(number_conversion(value_hex), coef, operand)
             new_line.append(name)
             new_line.append(value)
+            # if name == 'adc1':
+            #     print(f'{name}: {value}')
             # new_line.append(f'{value}')
             pgn_line = pgn_line[stop:]
     return new_line
@@ -82,7 +84,7 @@ def search_SPN(pgn, pgn_line, new_line):
 def convert_to_write(new_line):
     line_to_write = []
     parameter_names = [['time', 'Долгота', 'Широта', 'speed', 'direction'],
-                       ['ALT', 'mileage', 'pwr_ext'],
+                       ['ALT', 'mileage', 'pwr_ext', 'adc1'],
                        ['SATS', 'flg', 'timp',
                         'spn70', 'spn91', 'spn100', 'spn110', 'spn174', 'spn175', 'spn182', 'spn184', 'spn190',
                         'spn247', 'spn250', 'spn527', 'spn597', 'spn598', 'spn1624',

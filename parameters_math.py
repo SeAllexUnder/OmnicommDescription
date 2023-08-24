@@ -1,3 +1,6 @@
+from datetime import datetime
+
+
 def number_conversion(variable):
     math = 0
     step = 0
@@ -65,6 +68,10 @@ def get_parameters_mask():
                   [['c065', '3c'], 256, '/', 4, 'spn1624'],  # 25 Скорость
                   ]
 
+    # Универсальные входы
+    pgn_3308 = [[['08', '34'], 2, '/', 4, 'adc1'],  # 26 Унив. вход 1
+                ]
+
     # ДУТы
     pgn_4308 = [[['08', '10'], 2, '/', 4, 'temp1'],  # 26 Темп. 1
                 [['10', '18'], 0, '+', 4, 'clls1'],  # 27 ДУТ. 1
@@ -74,6 +81,12 @@ def get_parameters_mask():
                 [['30', '44'], 0, '+', 2, 'stat2'],  # 31 Статус 2
                 ]
 
-    all_pgn = {'1308': pgn_1308, '2b08': pgn_2b08, '3bb004': pgn_3bb004, '4308': pgn_4308}
+    all_pgn = {'1308': pgn_1308, '2b08': pgn_2b08, '3bb004': pgn_3bb004, '3308': pgn_3308, '4308': pgn_4308}
 
     return all_pgn
+
+
+if __name__ == "__main__":
+    valueInt = number_conversion('d00f')
+    print(valueInt)
+    print(datetime.fromtimestamp(valueInt + 1230768000))
