@@ -2,6 +2,6 @@
     "database":"ExpWialon",
     "user":"postgres",
     "password":"postgres",
-    "host":"192.168.0.120",
+    "host":"localhost",
     "port":"5432"
 }
