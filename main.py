@@ -5,7 +5,6 @@ import os
 import io
 import datetime
 import csv
-from sys import stdout
 from time import sleep
 from for_server import connect_to_table_confirmed_terminal_list_and_check, connect_to_table_terminal_log_and_write, \
     connect_to_table_terminal_log_and_check, insert_message, archiving_file
@@ -69,8 +68,6 @@ def send_data(request):
         terminal = file[11:-4]
         status_base = connect_to_table_confirmed_terminal_list_and_check(terminal)
         if status_base:
-            stdout.write('\rПопытка отправки данных по терминалу %s...' % terminal)
-            stdout.flush()
             status_wialon = login_logout(terminal)
         if request and status_base and status_wialon:
             delete_file(terminal)
@@ -96,8 +93,6 @@ def read_file(name, delete_s):
         for row in data_reader:
             search_messages(row)
             count_rows += 1
-            stdout.write('\rСконвертировано строк: %d' % count_rows)
-            stdout.flush()
             write_file()
             terminals_id.clear()
         print('\n')
