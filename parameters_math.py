@@ -1,4 +1,5 @@
 from datetime import datetime
+import glob
 #
 
 
@@ -113,7 +114,26 @@ def get_parameters_mask():
     return all_pgn
 
 
+def search_all_messages(terminal):
+    rows = []
+    way = 'D:\BackUp Test\*'
+    filename_list = glob.glob(way)
+    print(len(filename_list))
+    if len(filename_list) == 0:
+        print('Файлов нет!')
+        return ""
+    for file in filename_list:
+        with open(file, 'r') as data_file:
+            lines = data_file.readlines()
+            for line in lines:
+                if str(terminal) in line:
+                    rows.append(line)
+    with open('D:\Строки.txt', 'w') as cell_file:
+        cell_file.write(''.join(rows))
+
+
 if __name__ == "__main__":
-    valueInt = number_conversion('29800100880180808008900102980105')
-    print(valueInt)
-    print(datetime.fromtimestamp(valueInt + 1230768000))
+    # valueInt = number_conversion('e6f095dc01')
+    # print(valueInt)
+    # print(datetime.fromtimestamp(valueInt + 1230768000))
+    search_all_messages(326001811)
