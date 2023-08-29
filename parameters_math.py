@@ -115,6 +115,10 @@ def get_parameters_mask():
 
 
 def search_all_messages(terminal):
+    '''
+    :param terminal: номер терминала
+    :return: сохраняет строки по терминалу в файл "D:\Строки.txt"
+    '''
     rows = []
     way = 'D:\BackUp Test\*'
     filename_list = glob.glob(way)
