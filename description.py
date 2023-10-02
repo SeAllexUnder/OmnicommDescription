@@ -52,8 +52,8 @@ def search_SPN(pgn, pgn_line, new_line):
                 else:
                     stop_hex = stop_keys[i]
                     break
-        print(start_hex)
-        print(stop_hex)
+        # print(start_hex)
+        # print(stop_hex)
         # if name == 'spn245':
         #     print(pgn_line)
         #     print(start_hex)

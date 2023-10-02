@@ -83,7 +83,6 @@ def send_data(request):
 
 
 def delete_file(terminal):
-    print('delete_file', terminal)
     os.remove(f'D:\Sources\{terminal}.wln')
 
 
@@ -92,6 +91,8 @@ def read_file(name, delete_s):
         data_reader = csv.reader(data_file, delimiter=';', quotechar='|')
         count_rows = 0
         for row in data_reader:
+            if len(row[2]) != 9:
+                continue
             search_messages(row)
             count_rows += 1
             write_file()
@@ -116,21 +117,17 @@ def search_messages(row):
     number = row[2]
     packet = row[3][20:]
     if number not in terminals_id.keys():
-        print('search_messages', number)
         terminals_id[number] = []
     split_packet(packet, number)
+    return True
 
 
 def write_file():
-    try:
-        for terminal in terminals_id.keys():
-            print('write_file', terminal)
-            with io.open(f'D:\Sources\{terminal}.wln', 'a') as my_file2:
-                for message in terminals_id[terminal]:
-                    message_to_write = search_parameters(message)
-                    my_file2.write(f'{message_to_write}\n')
-    except FileNotFoundError:
-        pass
+    for terminal in terminals_id.keys():
+        with io.open(f'D:\Sources\{terminal}.wln', 'a') as my_file2:
+            for message in terminals_id[terminal]:
+                message_to_write = search_parameters(message)
+                my_file2.write(f'{message_to_write}\n')
 
 
 def delete_source(name):
