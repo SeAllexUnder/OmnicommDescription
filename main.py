@@ -25,7 +25,7 @@ def start_convert():
     """
     # Настраиваемые параметры:
     # Отправка на виалон
-    request = False
+    request = True
     # Удаление файла wln (не используется)
     delete = False
     # Удаление файла csv
