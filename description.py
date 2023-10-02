@@ -33,6 +33,7 @@ def search_SPN(pgn, pgn_line, new_line):
     new_line.append(parameter_math(number_conversion(value_hex), coef, operand))
     return: new_line
     """
+    stop_keys = [i[0][1] for i in pgn]
     for spn in pgn:
         key = spn[0]
         start_hex = key[0]
@@ -45,7 +46,14 @@ def search_SPN(pgn, pgn_line, new_line):
         if name == 'spn190' and stop_hex not in pgn_line:
             stop_hex = 'd00f'
         if stop_hex not in pgn_line:
-            stop_hex = pgn[-1][0][1]
+            for i in range(len(stop_keys)):
+                if stop_keys[i] == start_hex or stop_keys[i] not in pgn_line:
+                    continue
+                else:
+                    stop_hex = stop_keys[i]
+                    break
+        print(start_hex)
+        print(stop_hex)
         # if name == 'spn245':
         #     print(pgn_line)
         #     print(start_hex)
@@ -91,7 +99,7 @@ def convert_to_write(new_line):
     line_to_write = []
     parameter_names = [['time', 'Долгота', 'Широта', 'speed', 'direction'],
                        ['ALT', 'mileage', 'pwr_ext', 'adc1', 'adc2', 'adc3', 'adc4', 'adc5', 'adc6'],
-                       ['SATS', 'flg', 'timp',
+                       ['SATS', 'flg', 'timp', 'timeGPS',
                         'spn70', 'spn91', 'spn100', 'spn110', 'spn174', 'spn175', 'spn182', 'spn184', 'spn190',
                         'spn244', 'spn245', 'spn247', 'spn250', 'spn521', 'spn522', 'spn527', 'spn582', 'spn597',
                         'spn598', 'spn914', 'spn916', 'spn928', 'spn1624', 'spn1821', 'spn1856',

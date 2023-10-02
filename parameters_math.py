@@ -1,4 +1,6 @@
 from datetime import datetime
+import glob
+#
 
 
 def number_conversion(variable):
@@ -49,6 +51,7 @@ def get_parameters_mask():
                 [['20', '28'], 0, '+', 4, 'direction'],  # 8 Напрпавление
                 [['28', '30'], 0, '+', 4, 'SATS'],  # 9 Спутники
                 [['30', '38'], 20, '/', 4, 'ALT'],  # 10 Высота
+                [['38', '2c'], 1230768000, '+', 10, 'timeGPS'],  # 10 Высота
                 ]
     # Универсальные входы
     pgn_3308 = [[['08', '10'], 2, '/', 6, 'adc1'],  # 11 Унив. вход 1
@@ -97,7 +100,7 @@ def get_parameters_mask():
                 [['48', '50'], 0, '+', 2, 'stat3'],  # 50 Статус. 3
                 [['50', '58'], 0, '+', 2, 'temp4'],  # 51 Темп. 4
                 [['58', '60'], 0, '+', 2, 'clls4'],  # 52 ДУТ 4
-                [['60', '68'], 0, '+', 2, 'stat4'],  # 53 Статус 4
+                [['60', '44'], 0, '+', 2, 'stat4'],  # 53 Статус 4
                 ]
 
     all_pgn = {
@@ -111,7 +114,30 @@ def get_parameters_mask():
     return all_pgn
 
 
+def search_all_messages(terminal):
+    '''
+    :param terminal: номер терминала
+    :return: сохраняет строки по терминалу в файл "D:\Строки.txt"
+    '''
+    rows = []
+    way = 'D:\BackUp Test\*'
+    filename_list = glob.glob(way)
+    print(len(filename_list))
+    if len(filename_list) == 0:
+        print('Файлов нет!')
+        return ""
+    for file in filename_list:
+        with open(file, 'r') as data_file:
+            lines = data_file.readlines()
+            for line in lines:
+                if str(terminal) in line:
+                    rows.append(line)
+    with open('D:\Строки.txt', 'w') as cell_file:
+        cell_file.write(''.join(rows))
+
+
 if __name__ == "__main__":
-    valueInt = number_conversion('ffffff')
-    print(valueInt)
-    print(datetime.fromtimestamp(valueInt + 1230768000))
+    # valueInt = number_conversion('e6f095dc01')
+    # print(valueInt)
+    # print(datetime.fromtimestamp(valueInt + 1230768000))
+    search_all_messages(326001811)
