@@ -136,8 +136,8 @@ def search_all_messages(terminal):
         cell_file.write(''.join(rows))
 
 
-# if __name__ == "__main__":
-#     # valueInt = number_conversion('e6f095dc01')
-#     # print(valueInt)
-#     # print(datetime.fromtimestamp(valueInt + 1230768000))
-#     search_all_messages(326001811)
+if __name__ == "__main__":
+    # valueInt = number_conversion('e6f095dc01')
+    # print(valueInt)
+    # print(datetime.fromtimestamp(valueInt + 1230768000))
+    search_all_messages(326001811)

@@ -32,7 +32,6 @@ def start_convert():
     delete_source = True
     # Таймер задержки
     sleeping = 15
-
     filename_list = glob.glob('D:\Port files\Files to convert\RTTOW*.bz2')
     start_time = time.time()
     count_files = 0
@@ -54,7 +53,7 @@ def start_convert():
         count_files += 1
         print(f'\n{count_files}. Обработка файла {filename}...')
         read_file(filename[:-3]+'csv', delete_source)
-    send_data(request)
+    # send_data(request)
     stop_time = time.time()
     print(f'\nВсе данные считаны и сконвертированы!'
           f'\nВремя выполнения программы: {int(stop_time) - int(start_time)} сек')
@@ -127,6 +126,13 @@ def write_file():
         with io.open(f'D:\Sources\{terminal}.wln', 'a') as my_file2:
             for message in terminals_id[terminal]:
                 message_to_write = search_parameters(message)
+                log_test = []
+                if int(terminal) == 326000864:
+                    message_time = datetime.datetime.fromtimestamp(int(message_to_write.split(';')[1]))
+                    # print(message_time)
+                    log_test.append(f'{message_time} - {message_to_write}\n')
+                with open('D:\Port files\log_test.txt', 'a') as log_test_file:
+                    log_test_file.write(''.join(log_test))
                 my_file2.write(f'{message_to_write}\n')
 
 
